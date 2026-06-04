@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Suggu Babyyyyyyy 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body {
+    height: 100vh;
+    /* Rich aesthetic midnight canvas gradient matching page 1 */
+    background: linear-gradient(135deg, #060d44 0%, #0b0f26 50%, #020308 100%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Background Atmospheric Twinkling Elements */
+body::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    opacity: 0.4;
+    animation: backgroundTwinkle 12s infinite linear;
+}
+
+@keyframes backgroundTwinkle {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100px); }
+}
+
+/* Elegant Glowing Glassmorphism Container */
+.container {
+    text-align: center;
+    color: white;
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 40px 50px;
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(255, 105, 180, 0.05);
+}
+
+.toptext {
+    letter-spacing: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #ff9ccf;
+    text-shadow: 0 0 10px rgba(255, 156, 207, 0.4);
+    margin-bottom: 25px;
+}
+
+/* Premium Image Frame with Multi-layered Glowing Rings */
+.photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: auto;
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 
+        0 0 0 8px rgba(255, 105, 180, 0.2),
+        0 0 25px rgba(255, 20, 147, 0.6),
+        0 20px 40px rgba(0, 0, 0, 0.5);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.photo:hover {
+    transform: scale(1.05) rotate(3deg);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Beautiful Typographic Visual Hierarchy */
+.title {
+    font-size: 56px;
+    font-weight: 700;
+    margin-top: 30px;
+    background: linear-gradient(to right, #ffffff, #ffd0ec, #ff9ccf);
+    -webkit-background-clip: text;
+    background-clip: text; /* 1. Added this standard property */
+    -webkit-text-fill-color: transparent;
+    color: transparent;    /* 2. Added this standard property fallback */
+    filter: drop-shadow(0 2px 12px rgba(255, 20, 147, 0.3));
+}
+.name {
+    font-size: 38px;
+    font-weight: 600;
+    margin-top: 5px;
+    color: #ffffff;
+}
+
+.subtitle {
+    margin-top: 15px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+/* Modern Glowing Capsule Action Button */
+.btn {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 16px 48px;
+    background: linear-gradient(45deg, #ff6b9d, #ff1493);
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4), 0 0 30px rgba(255, 107, 157, 0.2);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 20, 147, 0.6), 0 0 40px rgba(255, 107, 157, 0.4);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* Beautiful Premium Crescent Moon Setup */
+.moon {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 80px;
+    height: 80px;
+    background: #fffef2;
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(255, 254, 242, 0.3), 0 0 60px rgba(255, 254, 242, 0.1);
+}
+
+/* Beautiful masking cutout overlay to build a true crescent shape */
+.moon::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    width: 80px;
+    height: 80px;
+    background: #060d44; /* Matches exact local backdrop gradient background code */
+    border-radius: 50%;
+}
+
+/* Gentle Soft Floating Blossom Decor elements */
+.flower {
+    position: absolute;
+    font-size: 28px;
+    filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.4));
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Varied, organic multi-stage float timings */
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(15deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="flower" style="left: 6%; top: 8%; animation: float 5s infinite ease-in-out;">🌸</div>
+<div class="flower" style="left: 12%; top: 28%; animation: float 6s infinite ease-in-out 1s;">🌸</div>
+<div class="flower" style="left: 5%; top: 52%; animation: float 4.5s infinite ease-in-out 0.5s;">🌸</div>
+<div class="flower" style="left: 10%; top: 78%; animation: float 7s infinite ease-in-out 2s;">🌸</div>
+<div class="flower" style="right: 8%; top: 22%; animation: float 5.5s infinite ease-in-out 1.5s;">🌸</div>
+<div class="flower" style="right: 6%; top: 68%; animation: float 6.5s infinite ease-in-out 0.2s;">🌸</div>
+
+<div class="container">
+
+    <div class="toptext">
+        For Someone Very Special ✨
+    </div>
+
+    <div class="photo">
+        <img src="sukku.jpg" alt="Suggu Birthday Profile Photo">
+    </div>
+
+    <div class="title">
+        Happy Birthday 💖
+    </div>
+
+    <div class="name">
+        Suggu Babyyyyyyy
+    </div>
+
+    <div class="subtitle">
+        A magical birthday journey awaits...
+    </div>
+
+    <a href="page2.html" class="btn">
+        Enter The Magic ✨
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me? 💋💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Deep midnight cosmic velvet gradient perfectly matching pages 1 and 2 */
+    background: linear-gradient(135deg, #060d44 0%, #0b0f26 50%, #020308 100%);
+    color: white;
+    position: relative;
+}
+
+/* Atmospheric Stardust Background Effect */
+body::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.15) 1.5px, transparent 30px),
+        radial-gradient(white, rgba(255,255,255,.1) 1px, transparent 25px);
+    background-size: 400px 400px, 280px 280px;
+    background-position: 0 0, 50px 50px;
+    opacity: 0.35;
+    animation: backgroundTwinkle 15s infinite linear;
+}
+
+@keyframes backgroundTwinkle {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-80px); }
+}
+
+/* Elegant Glowing Glassmorphism Card Container */
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 700px;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 50px 40px;
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(255, 105, 180, 0.03);
+}
+
+h1 {
+    font-size: 52px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    min-height: 90px;
+    background: linear-gradient(to right, #ffffff, #ffd0ec, #ff9ccf);
+    -webkit-background-clip: text;
+    background-clip: text;                /* Added to fix VS Code warning */
+    -webkit-text-fill-color: transparent;
+    color: transparent;                   /* Standard fallback property */
+    filter: drop-shadow(0 2px 12px rgba(255, 20, 147, 0.3));
+}
+p {
+    font-size: 18px;
+    min-height: 40px;
+    margin-bottom: 45px;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.5px;
+}
+
+/* Interactive Relative Button Box Boundary */
+.buttons {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 15px 45px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 50px;
+    position: absolute;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s;
+}
+
+/* Aesthetic Premium Glowing YES Button */
+#yesBtn {
+    left: 20%;
+    background: linear-gradient(45deg, #ff6b9d, #ff1493);
+    color: white;
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4), 0 0 20px rgba(255, 107, 157, 0.2);
+}
+
+#yesBtn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(255, 20, 147, 0.6), 0 0 30px rgba(255, 107, 157, 0.4);
+}
+
+/* Soft Styled NO Button that jumps inside the absolute layout coordinate frame */
+#noBtn {
+    right: 20%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffd0ec;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+#noBtn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Smooth Floating Decorative Hearts with Glow Filters */
+.heart {
+    position: absolute;
+    font-size: 28px;
+    filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.4));
+    user-select: none;
+    pointer-events: none;
+    animation: float 4.5s infinite ease-in-out;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-18px) scale(1.05); }
+    100% { transform: translateY(0px) scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart" style="top:12%; left:12%; animation-delay: 0s;">💖</div>
+<div class="heart" style="top:22%; right:16%; animation-delay: 1s;">💕</div>
+<div class="heart" style="top:68%; left:14%; animation-delay: 0.5s;">💗</div>
+<div class="heart" style="top:78%; right:12%; animation-delay: 1.5s;">💞</div>
+
+<div class="container">
+
+    <h1 id="question"></h1>
+
+    <p id="subtitle"></p>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 🤎</button>
+        <button id="noBtn">NO 😏</button>
+    </div>
+
+</div>
+
+<script>
+const questionText = "Do You Love Me? 💋💗";
+const subtitleText = "Before seeing your surprise, answer honestly...";
+
+const question = document.getElementById("question");
+const subtitle = document.getElementById("subtitle");
+const buttons = document.querySelector(".buttons");
+
+let i = 0;
+
+function typeQuestion(){
+    if(i < questionText.length){
+        question.innerHTML += questionText.charAt(i);
+        i++;
+        setTimeout(typeQuestion, 100);
+    }else{
+        setTimeout(typeSubtitle, 500);
+    }
+}
+
+let j = 0;
+
+function typeSubtitle(){
+    if(j < subtitleText.length){
+        subtitle.innerHTML += subtitleText.charAt(j);
+        j++;
+        setTimeout(typeSubtitle, 40);
+    }else{
+        buttons.style.opacity = "1";
+    }
+}
+
+// Fire off the visual typewriter render loops
+typeQuestion();
+
+const noBtn = document.getElementById("noBtn");
+let count = 0;
+
+const messages = [
+    "Are you sure? 🥺",
+    "Think Again 😭",
+    "Really? 💔",
+    "Last Chance 😤"
+];
+
+noBtn.addEventListener("click", () => {
+    if(count < 4){
+        noBtn.innerText = messages[count];
+
+        // Limits running bounds to keep the button fully within safe view limits inside the container frame
+        const x = Math.random() * (buttons.clientWidth - 160);
+        const y = Math.random() * (buttons.clientHeight - 50);
+
+        // Convert coordinates smoothly to switch buttons position mechanics
+        noBtn.style.right = "auto";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        count++;
+    }else{
+        noBtn.style.display = "none";
+    }
+});
+
+document.getElementById("yesBtn").addEventListener("click", () => {
+    window.location.href = "tree.html";
+});
+</script>
+
+</body>
+</html>

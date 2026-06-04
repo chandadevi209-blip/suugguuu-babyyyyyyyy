@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Celebration</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:#0a0a0c;
+transition: background 2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+h1{
+font-size:42px;
+text-align:center;
+line-height:1.5;
+color:white;
+padding:20px;
+max-width:900px;
+z-index:10;
+transition:1s;
+text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+button{
+padding:16px 36px;
+background: linear-gradient(135deg, #ff6b9d, #ff477e);
+color:white;
+border:none;
+border-radius:50px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+position:absolute;
+bottom:80px; /* Slightly lowered to give the cake plenty of room */
+z-index:20;
+box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+transition: all 0.3s ease;
+}
+
+button:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 30px rgba(255, 107, 157, 0.6);
+}
+
+#partyDecor{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:500px;
+display:none;
+opacity: 0;
+transition: opacity 1.5s ease;
+}
+
+/* CONFETTI */
+.confetti{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:2px;
+animation: fall linear forwards;
+}
+
+@keyframes fall {
+0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+/* ORIGINAL CSS BALLOONS RESTORED */
+.balloon{
+position:absolute;
+border-radius:50%;
+animation:fly linear forwards;
+filter: drop-shadow(0 8px 15px rgba(0,0,0,0.15));
+}
+
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:80px;
+background:#999;
+left:50%;
+top:100%;
+transform:translateX(-50%);
+}
+
+@keyframes fly{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-140vh);
+}
+}
+
+/* AESTHETIC POLAROID CAKE CONTAINER FRAME */
+#cake{
+display:none;
+margin-top:100px; /* Pushes the entire frame lower down the screen */
+width: 280px;
+height: 330px; /* Increased height to account for the bottom label text */
+background: rgba(255, 255, 255, 0.92);
+padding: 15px 15px 15px 15px;
+border-radius: 16px;
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+border: 1px solid rgba(255, 255, 255, 0.4);
+animation:pop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+z-index:20;
+box-shadow: 
+    0 20px 40px rgba(0,0,0,0.2), 
+    0 0 50px rgba(255, 105, 180, 0.25);
+}
+
+#cake img {
+width: 100%;
+height: 230px; /* Locked down image container frame height */
+object-fit: cover;
+object-position: center 20%; /* Adjusted downward so the top of the cake doesn't get clipped */
+border-radius: 8px;
+border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Cursive handwritten caption text style */
+.cake-caption {
+color: #ff477e;
+font-size: 18px;
+font-weight: 600;
+text-align: center;
+margin-top: 12px;
+letter-spacing: 0.5px;
+text-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+@keyframes pop{
+from{ opacity:0; transform:scale(.3) rotate(-5deg); }
+to{ opacity:1; transform:scale(1) rotate(0deg); }
+}
+
+/* AMBIENT GLOW BOKEH PARTICLES */
+.bokeh {
+position: absolute;
+border-radius: 50%;
+background: rgba(255, 223, 186, 0.3);
+filter: blur(8px);
+animation: floatUp 8s infinite linear;
+pointer-events: none;
+z-index: 1;
+}
+
+@keyframes floatUp {
+0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+50% { opacity: 0.5; }
+100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* =======================================================
+    SVG DECORATION WITH ANCHORED NAILS & FAIRY LIGHTS
+========================================================= */
+
+#bannerArea {
+position: absolute;
+top: 0;
+left: 50%;
+transform: translateX(-50%);
+width: 1000px; 
+height: 450px;
+z-index: 5;
+}
+
+#bannerArea svg {
+width: 100%;
+height: 100%;
+overflow: visible;
+}
+
+/* Text triangles layout configuration */
+.flag-text {
+font-size: 55px;
+font-family: sans-serif;
+user-select: none;
+dominant-baseline: text-before-edge;
+filter: drop-shadow(0 5px 8px rgba(0,0,0,0.12));
+}
+
+.c-blue { fill: #48cae4; }
+.c-orange { fill: #ffb703; }
+.c-red { fill: #ffb5a7; }
+.c-pink { fill: #fec5bb; }
+.c-green { fill: #b7e4c7; }
+
+/* Fairy Lights Pulsing Glow Effect */
+.light-dot {
+animation: pulseGlow 2s infinite alternate;
+}
+.light-dot:nth-child(odd) { animation-delay: 1s; }
+
+@keyframes pulseGlow {
+0% { fill: #ffe066; filter: drop-shadow(0 0 2px #ffd166); }
+100% { fill: #fff; filter: drop-shadow(0 0 12px #ffb703) cubic-bezier(0.4, 0, 0.2, 1); }
+}
+
+/* The Hanging Birthday Banner Sign */
+#birthdaySign {
+position: absolute;
+top: 155px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+flex-direction: column;
+align-items: center;
+z-index: 10;
+animation: gentleSway 5s ease-in-out infinite alternate;
+transform-origin: top center;
+}
+
+@keyframes gentleSway {
+0% { transform: translateX(-50%) rotate(-1.5deg); }
+100% { transform: translateX(-50%) rotate(1.5deg); }
+}
+
+/* Curved mini ropes for the sign */
+.sign-rope-1, .sign-rope-2 {
+position: absolute;
+border-bottom: 2px dashed rgba(0,0,0,0.2);
+border-radius: 0 0 60% 60%;
+left: 50%;
+transform: translateX(-50%);
+}
+
+.sign-rope-1 { width: 340px; height: 35px; top: -5px; }
+.sign-rope-2 { width: 500px; height: 45px; top: 85px; }
+
+.row {
+display: flex;
+justify-content: center;
+position: relative;
+}
+
+.row.happy { gap: 10px; margin-bottom: 20px; }
+.row.birthday { gap: 8px; }
+
+/* Ribbon/Swallowtail Hanging Flags */
+.row span {
+position: relative;
+width: 65px;
+height: 92px;
+display: flex;
+justify-content: center;
+align-items: flex-start;
+padding-top: 12px;
+font-size: 36px;
+font-weight: 800;
+color: white;
+clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 84%, 0% 100%);
+filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+}
+
+/* Specific hanging curve offsets for letters */
+.row.happy span:nth-child(1) { background: #ff8fa3; transform: translateY(0px) rotate(6deg); }
+.row.happy span:nth-child(2) { background: #ffb703; transform: translateY(12px) rotate(3deg); }
+.row.happy span:nth-child(3) { background: #94d2bd; transform: translateY(18px); }
+.row.happy span:nth-child(4) { background: #0a9396; transform: translateY(12px) rotate(-3deg); }
+.row.happy span:nth-child(5) { background: #ffb5a7; transform: translateY(0px) rotate(-6deg); }
+
+.row.birthday span:nth-child(1) { background: #ff8fa3; transform: translateY(0px) rotate(10deg); }
+.row.birthday span:nth-child(2) { background: #ffb703; transform: translateY(14px) rotate(7deg); }
+.row.birthday span:nth-child(3) { background: #94d2bd; transform: translateY(24px) rotate(4deg); }
+.row.birthday span:nth-child(4) { background: #0a9396; transform: translateY(30px); }
+.row.birthday span:nth-child(5) { background: #fec5bb; transform: translateY(30px); }
+.row.birthday span:nth-child(6) { background: #ee9b00; transform: translateY(24px) rotate(-4deg); }
+.row.birthday span:nth-child(7) { background: #ca6702; transform: translateY(14px) rotate(-7deg); }
+.row.birthday span:nth-child(8) { background: #9b2226; transform: translateY(0px) rotate(-10deg); }
+
+</style>
+</head>
+
+<body>
+    <div id="partyDecor">
+        <div id="bannerArea">
+            <svg viewBox="0 0 1000 400" preserveAspectRatio="none">
+                <defs>
+                    <path id="leftRopePath" d="M 0,120 Q 200,165 500,15" />
+                    <path id="rightRopePath" d="M 500,15 Q 800,165 1000,120" />
+                    
+                    <path id="leftLights" d="M 0,132 Q 200,177 500,27" />
+                    <path id="rightLights" d="M 500,27 Q 800,177 1000,132" />
+                </defs>
+
+                <use href="#leftRopePath" fill="none" stroke="#4a4a4a" stroke-width="2" />
+                <use href="#rightRopePath" fill="none" stroke="#4a4a4a" stroke-width="2" />
+                
+                <use href="#leftLights" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="1" />
+                <use href="#rightLights" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="1" />
+
+                <text class="flag-text">
+                    <textPath href="#leftRopePath" startOffset="2%">
+                        <tspan class="c-blue">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-orange">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-red">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-pink">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-green">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-blue">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-orange">▼</tspan>
+                    </textPath>
+                </text>
+
+                <text class="flag-text">
+                    <textPath href="#rightRopePath" startOffset="2%">
+                        <tspan class="c-blue">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-green">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-pink">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-red">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-orange">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-blue">▼</tspan><tspan fill="transparent">··</tspan>
+                        <tspan class="c-pink">▼</tspan>
+                    </textPath>
+                </text>
+
+                <g class="light-nodes">
+                    <circle class="light-dot" cx="60" cy="138" r="4" />
+                    <circle class="light-dot" cx="130" cy="148" r="4" />
+                    <circle class="light-dot" cx="200" cy="153" r="4" />
+                    <circle class="light-dot" cx="270" cy="151" r="4" />
+                    <circle class="light-dot" cx="340" cy="141" r="4" />
+                    <circle class="light-dot" cx="410" cy="123" r="4" />
+                    <circle class="light-dot" cx="470" cy="98" r="4" />
+                </g>
+                <g class="light-nodes">
+                    <circle class="light-dot" cx="530" cy="98" r="4" />
+                    <circle class="light-dot" cx="590" cy="123" r="4" />
+                    <circle class="light-dot" cx="660" cy="141" r="4" />
+                    <circle class="light-dot" cx="730" cy="151" r="4" />
+                    <circle class="light-dot" cx="800" cy="153" r="4" />
+                    <circle class="light-dot" cx="870" cy="148" r="4" />
+                    <circle class="light-dot" cx="940" cy="138" r="4" />
+                </g>
+
+                <circle cx="0" cy="120" r="7" fill="#57606f" stroke="#2f3542" stroke-width="2" />
+                <circle cx="1000" cy="120" r="7" fill="#57606f" stroke="#2f3542" stroke-width="2" />
+                <circle cx="500" cy="15" r="8" fill="#2f3542" stroke="#747d8c" stroke-width="2" />
+            </svg>
+
+            <div id="birthdaySign">
+                <div class="sign-rope-1"></div>
+                <div class="row happy">
+                    <span>H</span>
+                    <span>A</span>
+                    <span>P</span>
+                    <span>P</span>
+                    <span>Y</span>
+                </div>
+
+                <div class="sign-rope-2"></div>
+                <div class="row birthday">
+                    <span>B</span>
+                    <span>I</span>
+                    <span>R</span>
+                    <span>T</span>
+                    <span>H</span>
+                    <span>D</span>
+                    <span>A</span>
+                    <span>Y</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<h1 id="text">
+Oops Babyyyy 😭
+<br><br>
+I forgot to decorate the room...
+</h1>
+
+<button id="actionBtn">
+💡 TURN ON LIGHTS
+</button>
+
+<div id="cake">
+    <img src="cake.jpg" alt="Birthday Cake">
+    <div class="cake-caption">For my Suggu Babyy 💖</div>
+</div>
+
+<script>
+let step = 0;
+const text = document.getElementById("text");
+const btn = document.getElementById("actionBtn");
+
+/* AMBIENT GLOW PARTICLES GENERATOR */
+function initBokeh() {
+    for(let i=0; i<18; i++) {
+        const b = document.createElement("div");
+        b.className = "bokeh";
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.width = b.style.height = (Math.random() * 15 + 10) + "px";
+        b.style.animationDelay = (Math.random() * 8) + "s";
+        b.style.animationDuration = (Math.random() * 5 + 7) + "s";
+        document.body.appendChild(b);
+    }
+}
+
+/* CONFETTI */
+function createConfetti(){
+    for(let i=0;i<180;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random()*100 + "vw";
+        c.style.top = (Math.random()* -40) + "px";
+        c.style.background = ["#ffb703","#fb8500","#8ecae6","#219ebc","#ffb5a7"][Math.floor(Math.random()*5)];
+        c.style.width = (Math.random() * 4 + 5) + "px";
+        c.style.height = (Math.random() * 10 + 6) + "px";
+        c.style.animationDuration = (Math.random() * 3 + 2.5) + "s";
+        c.style.animationDelay = (Math.random() * 1.5) + "s";
+        document.body.appendChild(c);
+    }
+}
+
+/* RESTORED ORIGINAL BALLOONS CODE */
+function releaseBalloons(){
+    for(let i=0;i<35;i++){
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.style.left = Math.random()*100 + "vw";
+        balloon.style.bottom = (-200 - Math.random()*800) + "px";
+        balloon.style.width = (50 + Math.random()*30) + "px";
+        balloon.style.height = (65 + Math.random()*40) + "px";
+        balloon.style.background = ["#ff8fab","#ffc2d1","#bde0fe","#a2d2ff","#ffd6a5","#cdb4db"][Math.floor(Math.random()*6)];
+        balloon.style.animationDuration = (6 + Math.random()*8) + "s";
+        document.body.appendChild(balloon);
+    }
+}
+
+btn.onclick = function(){
+    step++;
+
+    if(step===1){
+        document.body.style.background = "linear-gradient(180deg, #fffaf4 0%, #ffeedd 100%)";
+        text.style.color = "#4a3b32";
+        text.innerHTML = "Yayyyyy ✨<br><br>Now we can see the room!";
+        btn.innerHTML = "🎀 DECORATE";
+    }
+    else if(step===2){
+        const decor = document.getElementById("partyDecor");
+        decor.style.display = "block";
+        setTimeout(() => decor.style.opacity = "1", 50);
+        createConfetti();
+        initBokeh();
+        text.style.display = "none";
+        btn.innerHTML = "🎈 RELEASE BALLOONS";
+    }
+    else if(step===3){
+        releaseBalloons();
+        btn.innerHTML = "🎂 LET'S CUT THE CAKE";
+    }
+    else if(step===4){
+        document.getElementById("cake").style.display = "block";
+        btn.innerHTML = "🎉 FINISH";
+    }
+    else if(step===5){
+        btn.style.display = "none";
+    }
+};
+</script>
+</body>
+</html>
